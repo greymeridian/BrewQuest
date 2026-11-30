@@ -3,7 +3,7 @@
 A Canadian brewery discovery app and personal tasting journal, built for the COSC 219 Client-side Web Systems final project at Okanagan College.
 
 **Authors:** Ronald Lorette and Felipe Rebello
-**Status:** Planning (M2 Prototype)
+**Status:** Prototype (M2 Prototype)
 
 **Current Live Page URL:** https://greymeridian.github.io/BrewQuest/
 
