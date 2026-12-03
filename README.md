@@ -102,3 +102,13 @@ No licence is currently provided for this project. Ronny and Felipe may agree on
 - Builds the brewery-type dropdown from the returned data. Selecting a type filters the loaded results without another API request, and **All types** restores the full list.
 - Shows a loading message, a result count, an empty-state message, or an error message depending on the request outcome.
 - Keeps the API request in `js/api.js` and the rendering and filter logic in `js/app.js`.
+
+---
+
+### Milestone 3: Live demo
+
+- Added city search for Canadian breweries using live data from Open Brewery DB. The city field starts blank, and the app waits for a valid search before making a request.
+- Rebuilds the brewery-type filter after each successful search and resets it to **All types**.
+- Added a wishlist and visit journal. Users can save breweries, record visit dates, add ratings and tasting notes, and delete entries. The wishlist and journal persist in `localStorage`.
+- Connected the wishlist to the journal so users can log a visit for a saved brewery even after searching a different city.
+- Added a responsive layout with brewery discovery alongside the wishlist and journal on wider screens.

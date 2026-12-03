@@ -11,6 +11,10 @@ const typeSelect = document.querySelector("#brewery-type");
 const status = document.querySelector("#status");
 const list = document.querySelector("#breweries");
 
+const citySearchForm = document.querySelector("#city-search-form");
+const cityInput = document.querySelector("#city");
+const citySearchButton = document.querySelector("#city-search-button");
+
 const wishlistCount = document.querySelector("#wishlist-count");
 const wishlistList = document.querySelector("#wishlist");
 
@@ -137,10 +141,18 @@ function renderWishlist() {
     actions.className = "item-actions";
 
     const logBtn = createButton("Log visit", "btn btn-secondary", () => {
-      if (!visitBrewerySelect.disabled) {
+      visitBrewerySelect.value = brewery.id;
+
+      if (visitBrewerySelect.value !== brewery.id) {
+        const option = document.createElement("option");
+        option.value = brewery.id;
+        option.textContent = brewery.name;
+        visitBrewerySelect.append(option);
         visitBrewerySelect.value = brewery.id;
-        visitBrewerySelect.focus();
       }
+
+      visitBrewerySelect.disabled = false;
+      visitBrewerySelect.focus();
     });
 
     const removeBtn = createButton("Remove", "btn btn-danger", () => {
@@ -257,16 +269,24 @@ function handleVisitSubmit(event) {
   renderVisitLog();
 }
 
-async function loadBreweries() {
-  status.textContent = "Loading Kelowna breweries…";
+async function loadBreweries(city) {
+  citySearchButton.disabled = true;
+  status.textContent = `Loading breweries in ${city}…`;
 
   try {
-    breweries = await fetchBreweries("kelowna");
+    breweries = await fetchBreweries(city);
   } catch (error) {
-    status.textContent = "Could not load breweries. Reload the page to try again.";
+    status.textContent = `Could not load breweries in ${city}. Try searching again.`;
     console.error(error);
     return;
+  } finally {
+    citySearchButton.disabled = false;
   }
+
+  const allTypes = document.createElement("option");
+  allTypes.value = "";
+  allTypes.textContent = "All types";
+  typeSelect.replaceChildren(allTypes);
 
   const types = [];
 
@@ -298,4 +318,19 @@ visitForm.addEventListener("submit", handleVisitSubmit);
 
 renderWishlist();
 renderVisitLog();
-loadBreweries();
+
+citySearchForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const city = cityInput.value.trim();
+
+  if (city.length < 3) {
+    status.textContent = "Enter a city name with at least three characters.";
+    cityInput.focus();
+    return;
+  }
+
+  if (!citySearchButton.disabled) {
+    loadBreweries(city);
+  }
+});
